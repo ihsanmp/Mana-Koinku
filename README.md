@@ -9,6 +9,15 @@ Aplikasi ini **lokal sepenuhnya**: tidak butuh server, akun, atau internet. Semu
 ### Cara cepat (tanpa instal apa pun)
 Buka file **`Ke Mana Koinku.html`** dengan klik dua kali. Aplikasi langsung jalan di Chrome, Edge, atau Firefox, termasuk saat laptop tidak tersambung internet.
 
+### Pasang seperti aplikasi di Windows
+Jalankan sekali dari folder proyek di PowerShell:
+
+```powershell
+.\scripts\pasang-windows.ps1
+```
+
+Skrip ini membuat pintasan **Ke Mana Koinku** berikon maskot di Desktop dan Start Menu. Pintasan membuka aplikasi di jendela Chrome (atau Edge) tersendiri, tanpa tab dan bilah alamat. Tidak butuh hak admin dan tidak mengunduh apa pun. Pintasan menunjuk ke `Ke Mana Koinku.html` di folder ini, jadi build baru langsung terpakai. Untuk mencopot: `.\scripts\pasang-windows.ps1 -Copot`.
+
 ### Dari kode sumber (untuk mengembangkan)
 Butuh Node.js 20 atau lebih baru.
 
