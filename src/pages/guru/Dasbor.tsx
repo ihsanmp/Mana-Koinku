@@ -1,4 +1,5 @@
-import { Download, Presentation } from "lucide-react"
+import { Download } from "lucide-react"
+import { Maskot } from "@/components/maskot"
 import { GuruShell, Card } from "@/components/guru-shell"
 import { Stat } from "@/components/stat"
 import { Button } from "@/components/ui/button"
@@ -88,7 +89,7 @@ export default function Dasbor() {
             })
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-4 border-t border-navy-200 py-10 text-center">
-              <Presentation size={32} className="text-navy-500" aria-hidden />
+              <Maskot pose="tunggu" size={110} />
               <p className="text-[17px] text-navy-500">Belum ada sesi. Mulai sesi pertama dari menu Sesi Kelas.</p>
             </div>
           )}

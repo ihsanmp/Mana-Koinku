@@ -74,6 +74,20 @@
     text-transform: uppercase;
   }
   .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Tepi putih ala stiker untuk maskot di atas panel navy (sama dengan gaya roda). */
+  .maskot-sticker {
+    filter:
+      drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)
+      drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff)
+      drop-shadow(0 14px 18px rgb(0 0 0 / 0.28));
+  }
+
+  /* Latar bertitik lembut di panggung navy, supaya terasa seperti buku gambar. */
+  .dots-dark {
+    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1.5px, transparent 1.6px);
+    background-size: 26px 26px;
+  }
 }
 
 /* Pressable feedback (Emil): hover up 1px, press scale .97 */
@@ -83,6 +97,13 @@
 }
 .press, .lift { transition: transform 160ms var(--ease-out-strong), box-shadow 200ms var(--ease-out-strong), background-color 160ms ease; }
 .press:active { transform: scale(0.97); }
+
+/* Tombol "tebal" ala mainan: ada alas di bawah, turun saat ditekan. */
+.chunky {
+  box-shadow: 0 5px 0 0 var(--chunk, #8c4325), 0 14px 22px -10px rgb(19 33 63 / 0.35);
+  transition: translate 120ms var(--ease-out-strong), box-shadow 120ms var(--ease-out-strong), background-color 160ms ease, transform 160ms var(--ease-out-strong);
+}
+.chunky:active { translate: 0 3px; box-shadow: 0 2px 0 0 var(--chunk, #8c4325), 0 6px 12px -8px rgb(19 33 63 / 0.35); }
 
 @keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-8px); } 40%, 60% { transform: translateX(8px); } }
 .shake { animation: shake 420ms ease; }

@@ -2,6 +2,7 @@ import { Smartphone, Lock, ShieldCheck, Flag, ArrowLeft } from "lucide-react"
 import { Page, Stage } from "@/components/page"
 import { Button } from "@/components/ui/button"
 import { navigate } from "@/lib/router"
+import { MaskotTip } from "@/components/maskot"
 
 const STEPS = [
   { icon: Smartphone, title: "Pasang kontrol orang tua", body: ["Android: aplikasi Google Family Link.", "iPhone: Setelan › Durasi Layar."] },
@@ -41,7 +42,8 @@ export default function OrangTua() {
               </li>
             ))}
           </ul>
-          <div className="mt-auto flex items-start gap-3 rounded-2xl border border-white/18 bg-white/8 px-4 py-3.5 text-[15px] font-semibold text-white/86">
+          <MaskotTip pose="lindungi" tone="dark" size={80} className="mt-auto pt-2">Ayah, Ibu, bantu aku menjaga koin, ya!</MaskotTip>
+          <div className="flex items-start gap-3 rounded-2xl border border-white/18 bg-white/8 px-4 py-3.5 text-[15px] font-semibold text-white/86">
             <Lock size={20} className="mt-0.5 shrink-0" aria-hidden />
             Aplikasi ini tidak memakai uang sungguhan dan tidak mengirim data ke mana pun. Semua tersimpan di laptop ini.
           </div>

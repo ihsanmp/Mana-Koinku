@@ -40,7 +40,7 @@ export default function Masuk() {
   return (
     <main className="grid min-h-dvh place-items-center p-6">
       <div className="glass flex w-[460px] max-w-full flex-col items-center gap-6 rounded-[24px] bg-white/78 px-11 pb-10 pt-11">
-        <Logo />
+        <Logo large />
         <div className="text-center">
           <h1 className="text-[40px] font-extrabold">Masuk mode guru</h1>
           <p className="mt-2 text-[17px] leading-[26px] text-navy-500">Masukkan PIN 4 angka. PIN menjaga pengaturan supaya tidak diubah murid.</p>

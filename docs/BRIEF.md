@@ -83,6 +83,8 @@ Status buka-kunci guru disimpan di `sessionStorage` (hilang saat tab ditutup).
 | Gaya roda **stiker ekspresi** (konsep I) | Dipilih pemilik proyek dengan mempertimbangkan target anak-anak |
 | Wajah kalah memakai mata "×", bukan cemberut | Senyum yang terbalik saat roda berputar terlihat seperti cemberut dan membingungkan anak |
 | Teks kecil di atas clay memakai `clay-600` | Kontras clay-500 dengan putih hanya 4,06:1 |
+| Logo bergambar dan maskot koin bernama **Mana Koinku**, muncul dengan balon ucapan di setiap layar murid | Permintaan pemilik proyek, supaya tampilan lebih menarik untuk anak. Maskot menjelaskan apa yang terjadi, tidak merayakan kemenangan |
+| Tombol "tebal" ala mainan dan pola titik di panggung navy | Membuat tampilan lebih ramah anak tanpa menambah efek yang membuat taruhan terasa seru |
 
 ## 9. Batasan yang diketahui
 - Data hanya ada di satu browser. Membuka file HTML langsung dan `npm run dev` memakai penyimpanan terpisah.

@@ -1,9 +1,10 @@
-import { LayoutDashboard, SlidersHorizontal, Presentation, ClipboardCheck, FileText, Settings, LogOut, Lock, Coins, MonitorPlay } from "lucide-react"
+import { LayoutDashboard, SlidersHorizontal, Presentation, ClipboardCheck, FileText, Settings, LogOut, Lock, MonitorPlay } from "lucide-react"
 import type { ReactNode } from "react"
 import { motion } from "motion/react"
 import { navigate } from "@/lib/router"
 import { setUnlocked } from "@/lib/store"
 import { cn } from "@/lib/utils"
+import { Maskot } from "@/components/maskot"
 
 const MAIN = [
   { to: "/guru/dasbor", label: "Dasbor", icon: LayoutDashboard },
@@ -38,7 +39,7 @@ export function GuruShell({ route, title, sub, actions, children }: { route: str
     <div className="flex min-h-dvh gap-9 p-5 pr-10">
       <aside className="glass-dark no-print sticky top-5 flex h-[calc(100dvh-40px)] w-[248px] shrink-0 flex-col gap-1.5 rounded-[28px] px-4 pb-5 pt-6">
         <div className="mb-5 flex items-center gap-2.5 pl-1.5">
-          <span className="grid size-9 place-items-center rounded-full bg-clay-500"><Coins size={20} color="white" aria-hidden /></span>
+          <Maskot pose="kepala" size={40} />
           <span>
             <span className="block font-display text-[17px] font-black text-white">Ke Mana Koinku?</span>
             <span className="block text-[12px] font-medium text-white/62">Panel guru</span>

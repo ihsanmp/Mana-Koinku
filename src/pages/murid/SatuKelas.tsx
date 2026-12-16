@@ -7,6 +7,7 @@ import { getData, update, useData, type ClassRun } from "@/lib/store"
 import { STUDENT_NAMES, playHistory, statusOf, summarize } from "@/lib/sim"
 import { navigate } from "@/lib/router"
 import { cn, num, pct } from "@/lib/utils"
+import { MaskotTip } from "@/components/maskot"
 
 export default function SatuKelas() {
   const s = useData((d) => d.settings)
@@ -110,6 +111,13 @@ export default function SatuKelas() {
               Setiap murid mulai dengan {s.start} koin. Totalnya {num(size * s.start)} koin.
             </p>
           </div>
+          <MaskotTip pose={done ? "kaget" : running ? "amati" : "tunjuk"} size={88}>
+            {done
+              ? `${pct(Math.max(0, sum.bandar) / sum.total)} koin kelas pindah ke bandar. Yuk lihat hasilnya!`
+              : running
+                ? "Perhatikan uang bandar. Angkanya terus naik, kan?"
+                : "Ayo kita lihat, ke mana koin satu kelas pergi?"}
+          </MaskotTip>
           <div className="glass rounded-[22px] px-6 py-5">
             <div className="flex items-center gap-2.5 text-[15px] font-semibold text-navy-500"><Landmark size={20} className="text-navy-900" aria-hidden />Uang bandar</div>
             <motion.div key={sum.bandar} initial={{ opacity: 0.6 }} animate={{ opacity: 1 }} className="mt-1 font-display text-[56px] font-black leading-none text-clay-500 tabular">

@@ -26,6 +26,7 @@ export function Stage({ children, className, id = "panggung" }: { children: Reac
       transition={{ type: "spring", duration: 0.6, bounce: 0.12 }}
       className={cn("glass-dark relative overflow-hidden rounded-[32px]", className)}
     >
+      <div aria-hidden className="dots-dark pointer-events-none absolute inset-0 -z-10" />
       {children}
     </motion.section>
   )

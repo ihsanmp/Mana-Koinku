@@ -1,4 +1,5 @@
-import { Home, RotateCw, FastForward, Users, TrendingDown, ShieldCheck, Lock, Coins } from "lucide-react"
+import { Home, RotateCw, FastForward, Users, TrendingDown, ShieldCheck, Lock } from "lucide-react"
+import { LogoImage, Maskot } from "@/components/maskot"
 import { LiquidNavbar, type LiquidNavItem } from "@/components/ui/liquid-glass-navbar"
 import { navigate } from "@/lib/router"
 import { useData } from "@/lib/store"
@@ -16,13 +17,12 @@ const ITEMS: LiquidNavItem[] = [
   { label: "Untuk Orang Tua", href: "#/ortu", icon: ico(ShieldCheck), fx: "pop" },
 ]
 
-export function Logo({ onDark = false }: { onDark?: boolean }) {
+/** Logo untuk latar terang: maskot saja di layar sempit, logo lengkap di layar lebar. */
+export function Logo({ large = false }: { large?: boolean }) {
   return (
-    <span className="flex items-center gap-3">
-      <span className="grid size-10 place-items-center rounded-full bg-clay-500 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]">
-        <Coins size={22} color="white" strokeWidth={2} aria-hidden />
-      </span>
-      <span className={`whitespace-nowrap font-display text-[22px] font-black tracking-[-0.02em] max-sm:hidden ${onDark ? "text-white" : "text-navy-900"}`}>Ke Mana Koinku?</span>
+    <span className="flex items-center">
+      <Maskot pose="kepala" size={large ? 64 : 44} alt="Ke Mana Koinku?" className="sm:hidden" />
+      <LogoImage className={large ? "h-24 max-sm:hidden" : "h-16 max-sm:hidden"} />
     </span>
   )
 }

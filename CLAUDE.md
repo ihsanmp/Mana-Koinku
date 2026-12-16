@@ -37,6 +37,7 @@ src/components/ui/button.tsx    tombol (primary=clay, secondary=kaca, dark, ghos
 src/components/ui/liquid-glass-navbar.tsx   LiquidNavbar pihak ketiga ("Waterline") — lihat catatan di bawah
 src/components/wheel.tsx        roda gaya stiker + animasi putar + detak penunjuk
 src/components/page.tsx         <Page> (transisi), <Stage> (panel kaca navy, layoutId "panggung"), <Overline>
+src/components/maskot.tsx       <Maskot>, <MaskotTip> (maskot + balon ucapan), <LogoImage>; aset di src/assets/
 src/components/student-shell.tsx, guru-shell.tsx   kerangka dua sisi
 src/pages/murid/*, src/pages/guru/*                 halaman
 scripts/smoke.mjs               uji asap Playwright
@@ -57,11 +58,19 @@ scripts/smoke.mjs               uji asap Playwright
 - Wajah kalah memakai mata "×" supaya tetap terbaca saat terbalik. Jangan kembali ke wajah cemberut.
 - Detak penunjuk dihitung dari pasak yang lewat (`tick` di `wheel.tsx`); hormati `useReducedMotion`.
 
+## Maskot "Mana Koinku"
+- Logo dan maskot dari pemilik proyek: `src/assets/logo.webp` (maskot + tulisan navy, **hanya untuk latar terang**) dan 10 pose di `src/assets/maskot/*.webp` (transparan, tinggi 360px). Pilih pose lewat `<Maskot pose=…>`; daftar pose dan kapan dipakai ada di komentar `POSES` dalam `maskot.tsx`. Favicon = pose `kepala`, disematkan base64 di `index.html`.
+- Di atas panel navy, pakai `<Maskot sticker />` (tepi putih ala stiker) supaya garis navy maskot tetap terbaca.
+- Maskot **menjelaskan, bukan merayakan**. Saat murid menang, maskot memakai pose `pikir` dan mengingatkan bahwa menang sekali tidak berarti terus menang. Angka di balon ucapan harus berasal dari variabel yang dihitung, sama seperti teks lain.
+- Balon ucapan memakai `aria-live`, **jangan `role="status"`**: uji asap membaca `[role=status]` sebagai pengumuman hasil roda dan harus unik.
+- Saat bicara ke murid, pakai "koinmu". "Koinku" hanya dipakai untuk nama dan judul.
+
 ## Gaya visual
 - Palet (token Tailwind): `navy-900 #13213F`, `navy-700 #24365F`, `navy-500 #5A6787`, `navy-200 #D5DAE6`, `navy-50 #F2F4F8`, `clay-500 #C2643F`, `clay-600 #A9532F`, `clay-100 #F7E6DE`, putih.
 - Kontras: clay-500 di atas putih hanya untuk teks besar (≥18,66px tebal) dan angka besar. Teks kecil berwarna clay atau teks putih kecil di atas clay → pakai `clay-600`.
 - Tema *liquid glass*: kelas `.glass` (kaca terang), `.glass-dark` (kaca navy), `.glass-chip`. Latar bercahaya di `components/background.tsx`.
 - Label kecil berhuruf kapital memakai kelas **`.eyebrow`** (jangan namai `overline`, karena bentrok dengan utilitas Tailwind `overline` = garis di atas teks).
+- Tombol primary/secondary bergaya "tebal" (kelas `.chunky`: alas bawah lewat `--chunk`, turun 3px saat ditekan). Panggung navy punya pola titik halus (`.dots-dark`, di belakang konten).
 - Gerak: ikuti prinsip Emil Kowalski. Tombol `.press` (scale 0.97 saat ditekan), kartu `.lift`, ease-out kuat `cubic-bezier(0.23,1,0.32,1)`, durasi UI < 300ms (kecuali putaran roda 2,6s dan transisi panel). `MotionConfig reducedMotion="user"` sudah dipasang di App.
 
 ## Jebakan yang sudah pernah terjadi

@@ -9,6 +9,7 @@ import { navigate } from "@/lib/router"
 import { useData } from "@/lib/store"
 import { ruinProbability } from "@/lib/sim"
 import { pct, useViewportWidth } from "@/lib/utils"
+import { LogoImage, Maskot, MaskotTip, MASKOT_NAME } from "@/components/maskot"
 
 const MODES = [
   { n: "01", to: "/coba", icon: RotateCw, title: "Coba Sendiri", body: "Pasang koin di roda putar dan lihat peluang aslinya. Satu putaran, satu keputusan." },
@@ -32,7 +33,7 @@ function ModeChapter({ i, total, m }: { i: number; total: number; m: (typeof MOD
       >
         <div>
           <div className="mb-8 flex items-center gap-4">
-            <span className="grid size-14 place-items-center rounded-2xl bg-navy-900 text-white"><Icon size={26} aria-hidden /></span>
+            <span className={`grid size-14 place-items-center rounded-2xl text-white shadow-[0_4px_0_0_rgb(19_33_63/0.25)] ${i === 1 ? "bg-clay-500" : "bg-navy-900"}`}><Icon size={26} aria-hidden /></span>
             <span className="eyebrow text-navy-500">Mode {m.n}</span>
           </div>
           <h3 className="text-[36px] font-extrabold leading-[1.05] md:text-[64px]">{m.title}</h3>
@@ -59,11 +60,11 @@ export default function Beranda() {
         <Stage className="flex min-h-[calc(100dvh-120px)] flex-col justify-between gap-10 p-10 xl:px-[72px] xl:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
             <div className="max-w-[640px]">
-              <p className="eyebrow text-white/72">Simulasi peluang untuk kelas 5–6</p>
+              <p className="eyebrow text-balance text-white/72">Simulasi peluang untuk kelas 5–6</p>
               <h1 className="mt-6 text-[72px] font-black leading-[0.95] tracking-[-0.03em] text-white xl:text-[104px]">
                 Ke Mana
                 <br />
-                Koinku?
+                Koinku<span className="text-clay-500">?</span>
               </h1>
               <p className="mt-6 max-w-[560px] text-[20px] leading-[30px] text-white/84">
                 Di gim, peluang menang {pct(s.pWin)} terdengar adil. Putar sendiri, percepat waktu, atau main satu kelas, lalu lihat ke mana koinnya pergi.
@@ -77,13 +78,19 @@ export default function Beranda() {
                 </Button>
               </div>
             </div>
-            <motion.div
-              className="justify-self-center"
-              animate={{ rotate: [0, 4, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <Wheel size={Math.min(460, vw - 120)} pWin={s.pWin} />
-            </motion.div>
+            <div className="relative justify-self-center pb-6">
+              <motion.div animate={{ rotate: [0, 4, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
+                <Wheel size={Math.min(460, vw - 120)} pWin={s.pWin} />
+              </motion.div>
+              {/* Maskot menyapa dari pojok kiri bawah roda */}
+              <div className="absolute -bottom-2 left-0 flex flex-col items-start sm:-left-10">
+                <div className="relative mb-1 ml-12 max-w-[200px] rounded-[18px] bg-white px-4 py-2.5 font-display text-[16px] font-extrabold leading-[21px] text-navy-900 shadow-[0_12px_28px_-12px_rgb(0_0_0/0.5)] sm:max-w-[230px] sm:text-[17px]">
+                  Hai, aku {MASKOT_NAME}! Yuk cari tahu ke mana koinku pergi.
+                  <span aria-hidden className="absolute -bottom-[6px] left-6 size-3.5 rotate-45 rounded-[3px] bg-white" />
+                </div>
+                <Maskot pose="halo" size={vw < 640 ? 96 : 146} sticker bob alt={`${MASKOT_NAME}, maskot koin`} />
+              </div>
+            </div>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             <Stat tone="dark" label="Peluang menang tiap putaran" value={pct(s.pWin)} note="Kedengarannya hampir adil." />
@@ -99,6 +106,9 @@ export default function Beranda() {
         <p className="mt-4 max-w-[760px] text-[20px] leading-[30px] text-navy-500">
           Setiap mode memakai aturan yang sama: mulai dengan {s.start} koin, bertaruh {s.bet} koin, peluang menang {pct(s.pWin)}. Tidak ada uang sungguhan.
         </p>
+        <MaskotTip pose="tunjuk" className="mt-8 max-w-[640px]" size={100}>
+          Mulai dari Coba Sendiri, ya. Setelah itu kita percepat waktu dan main satu kelas.
+        </MaskotTip>
         <div className="mt-12">
           {MODES.map((m, i) => (
             <ModeChapter key={m.n} i={i} total={MODES.length} m={m} />
@@ -118,7 +128,7 @@ export default function Beranda() {
         </div>
       </section>
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-white/70 px-6 py-7 text-[16px] text-navy-500 xl:px-20">
-        <span className="font-display font-black text-navy-900">Ke Mana Koinku?</span>
+        <LogoImage className="h-14" />
         <span>Simulasi untuk belajar di kelas. Tidak memakai uang sungguhan.</span>
       </footer>
     </Page>

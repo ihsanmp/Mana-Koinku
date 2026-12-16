@@ -2,6 +2,7 @@ import { useMemo, useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { Info } from "lucide-react"
 import { Page, Stage, Overline } from "@/components/page"
+import { MaskotTip, type Pose } from "@/components/maskot"
 import { Stat } from "@/components/stat"
 import { Button } from "@/components/ui/button"
 import { useData } from "@/lib/store"
@@ -43,6 +44,13 @@ export default function PercepatWaktu() {
   }
   const ticks = [0, s.start, s.start * 2].filter((t) => t < yMax)
   const best = finals.indexOf(Math.max(...finals))
+  const maxRounds = options[options.length - 1]
+  const [tip, pose]: [string, Pose] =
+    rounds < maxRounds && broke * 2 < PLAYERS
+      ? [`Baru ${rounds} putaran, jadi belum kelihatan. Coba pilih ${maxRounds} putaran, lalu lihat lagi garismu.`, "tunjuk"]
+      : broke > 0
+        ? [`${broke} dari ${PLAYERS} pemain bangkrut. Makin lama bermain, makin banyak koin pindah ke bandar.`, broke * 2 >= PLAYERS ? "kaget" : "amati"]
+        : ["Coba jalankan lagi. Makin lama bermain, makin banyak koin pindah ke bandar.", "amati"]
 
   return (
     <Page>
@@ -131,6 +139,7 @@ export default function PercepatWaktu() {
               {PLAYERS} pemain mulai dengan {s.start} koin dan bertaruh {s.bet} koin tiap putaran.
             </p>
           </div>
+          <MaskotTip pose={pose} size={88}>{tip}</MaskotTip>
           <div className="glass flex gap-1 rounded-[16px] p-1" role="radiogroup" aria-label="Jumlah putaran">
             {options.map((o) => (
               <button

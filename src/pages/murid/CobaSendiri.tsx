@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { useData } from "@/lib/store"
 import { spin, wheelSlices } from "@/lib/sim"
 import { cn, pct, useViewportWidth } from "@/lib/utils"
+import { MaskotTip, type Pose } from "@/components/maskot"
 
 type Spin = { win: boolean; bet: number }
 
@@ -62,6 +63,19 @@ export default function CobaSendiri() {
 
   const wins = history.filter((h) => h.win).length
   const diff = balance - s.start
+  const losses = history.length - wins
+  // Ucapan + pose maskot: menjelaskan, bukan merayakan kemenangan (menang → pose "pikir").
+  const [tip, pose]: [string, Pose] = broke
+    ? ["Koinmu habis! Semuanya pindah ke bandar. Mau coba lagi dari awal?", "sedih"]
+    : spinning
+      ? ["Berputar… berputar… Kira-kira berhenti di kotak mana, ya?", "amati"]
+      : !last
+        ? ["Coba perhatikan rodanya. Kotak mata × sedikit lebih lebar, lho!", "tunjuk"]
+        : history.length >= 8 && losses > wins
+          ? [`Sudah ${history.length} putaran: kalah ${losses} kali, menang ${wins} kali. Kotak kalah memang lebih lebar.`, "jelaskan"]
+          : last.win
+            ? ["Menang sekali bukan berarti akan terus menang. Coba putar beberapa kali lagi.", "pikir"]
+            : ["Yah, koinmu berkurang. Kotak kalah lebih lebar, jadi lebih sering kena.", "sedih"]
 
   return (
     <Page>
@@ -105,6 +119,8 @@ export default function CobaSendiri() {
             <h1 className="mt-2.5 text-[40px] font-extrabold leading-[1.1]">Putar rodanya sendiri</h1>
           </div>
 
+          <MaskotTip pose={pose} size={92}>{tip}</MaskotTip>
+
           <div className="glass flex items-end justify-between rounded-[22px] px-6 py-5">
             <div>
               <div className="text-[15px] font-semibold text-navy-500">Saldo kamu</div>
@@ -134,7 +150,7 @@ export default function CobaSendiri() {
                   aria-checked={bet === b}
                   disabled={spinning}
                   onClick={() => setBet(b)}
-                  className={cn("press h-12 rounded-[14px] px-5 text-[16px] font-semibold", bet === b ? "bg-navy-900 text-white" : "glass")}
+                  className={cn("press h-12 rounded-full px-5 font-display text-[17px] font-extrabold", bet === b ? "chunky bg-navy-900 text-white [--chunk:#070e1f]" : "border-2 border-navy-200 bg-white")}
                 >
                   {b} koin
                 </button>

@@ -6,9 +6,8 @@ type Size = "md" | "lg" | "sm" | "icon"
 
 const variants: Record<Variant, string> = {
   // Clay: label 18–20px tebal supaya lolos kontras teks besar (4.06:1).
-  primary:
-    "bg-clay-500 text-white shadow-[0_10px_24px_-10px_rgb(194_100_63/0.6),inset_0_1px_0_rgb(255_255_255/0.35)] hover:bg-clay-600",
-  secondary: "glass text-navy-900",
+  primary: "chunky bg-clay-500 text-white [--chunk:#8c4325] hover:bg-clay-600",
+  secondary: "chunky border-2 border-navy-200 bg-white text-navy-900 [--chunk:#c3cad9] hover:bg-navy-50",
   dark: "bg-white/10 text-white border border-white/30 backdrop-blur-md hover:bg-white/15",
   ghost: "text-navy-900 hover:bg-navy-900/5",
   danger: "bg-white text-clay-600 border border-clay-500/40 hover:bg-clay-100",

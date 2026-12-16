@@ -1,4 +1,5 @@
-import { MessageCircle, BookOpen, ArrowRight, Users } from "lucide-react"
+import { MessageCircle, BookOpen, ArrowRight } from "lucide-react"
+import { Maskot, MaskotTip } from "@/components/maskot"
 import { Page, Stage, Overline } from "@/components/page"
 import { Stat } from "@/components/stat"
 import { Button } from "@/components/ui/button"
@@ -22,7 +23,7 @@ export default function Hasil() {
       <Page>
         <div className="px-4 pb-10 xl:px-10">
           <Stage className="flex min-h-[calc(100dvh-130px)] flex-col items-center justify-center gap-6 p-10 text-center">
-            <span className="grid size-16 place-items-center rounded-2xl bg-white/10"><Users size={30} color="white" aria-hidden /></span>
+            <Maskot pose="tunggu" size={170} sticker bob />
             <h1 className="max-w-[720px] text-[48px] font-black leading-[1.05] text-white">Hasil muncul setelah satu kelas bermain</h1>
             <p className="max-w-[560px] text-[20px] leading-[30px] text-white/80">Jalankan mode Satu Kelas dulu. Setelah itu, halaman ini menghitung berapa koin yang pindah ke bandar.</p>
             <Button size="lg" onClick={() => navigate("/kelas")}>Buka Satu Kelas <ArrowRight size={22} aria-hidden /></Button>
@@ -74,6 +75,7 @@ export default function Hasil() {
             <Overline>Refleksi di kelas</Overline>
             <h2 className="mt-2.5 text-[40px] font-extrabold leading-[1.1]">Ayo diskusi</h2>
           </div>
+          <MaskotTip pose="jelaskan" size={92}>Koin-koin itu tidak hilang begitu saja. Semuanya pindah ke bandar.</MaskotTip>
           <div className="glass rounded-[22px] px-6 py-5">
             <div className="flex items-center gap-2.5 text-[15px] font-semibold text-navy-500"><MessageCircle size={20} className="text-navy-900" aria-hidden />Pertanyaan untuk dibahas</div>
             <ol className="mt-4 space-y-4">
